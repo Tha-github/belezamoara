@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BELEZA MOARA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      height: auto;
+      min-height: 100vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* BANNER FULLSCREEN - usando toda a área azul */
+    .fullscreen-banner {
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #3bb2ac, #3bb2ac);
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Logo sobreposta na imagem do banner */
+    .banner-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      text-align: center;
+      width: 90%;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+
+    .instagram {
+      background: linear-gradient(45deg, #405DE6, #E1306C, #F77737);
+    }
+
+    .whatsapp {
+      background-color: #25D366;
+    }
+
+    .location {
+      background-color: #ff6b6b;
+    }
+
+    .description {
+      padding: 0 20px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .description h2 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 10px;
+      color: #3bb2ac;
+      font-size: 1.4rem;
+    }
+
+    .description p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .message-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 0 20px;
+      margin-bottom: 30px;
+    }
+
+    .message-box {
+      background-color: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #3bb2ac;
+    }
+
+    .message-box h3 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 8px;
+      color: #3bb2ac;
+      font-size: 1.1rem;
+    }
+
+    .message-box p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .image-gallery {
+      padding: 0 20px;
+      margin-bottom: 30px;
+    }
+
+    .image-gallery h2 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 15px;
+      color: #3bb2ac;
+      text-align: center;
+      font-size: 1.4rem;
+    }
+
+    .images-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .image-item {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .image-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .image-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-caption {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .map-section {
+      padding: 0 20px;
+      margin-bottom: 30px;
+    }
+
+    .map-section h2 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 15px;
+      color: #3bb2ac;
+      text-align: center;
+      font-size: 1.4rem;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+
+    footer {
+      background-color: #3bb2ac;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .contact-info {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Garantir que o conteúdo seja rolável */
+    .content-wrapper {
+      overflow-y: auto;
+      height: auto;
+    }
+
+    /* Estilos para manter layout mobile em desktop */
+    @media (min-width: 768px) {
+      body {
+        margin: 20px auto;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 90vh;
+        max-height: 900px;
+      }
+
+      /* Garantir que o conteúdo seja rolável no desktop */
+      body {
+        overflow-y: auto;
+      }
+
+      /* Aumentar altura do banner no desktop */
+      .fullscreen-banner {
+        height: 280px;
+      }
+
+      .logo {
+        font-size: 3rem;
+      }
+
+      .tagline {
+        font-size: 1.3rem;
+      }
+
+      /* Melhorar visualização das imagens no desktop */
+      .images-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .social-icons {
+        gap: 20px;
+      }
+
+      .fullscreen-banner {
+        height: 220px;
+      }
+
+      .logo {
+        font-size: 2rem;
+      }
+
+      .tagline {
+        font-size: 0.9rem;
+      }
+
+      .images-container {
+        gap: 10px;
+      }
+
+      .image-item img {
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="content-wrapper">
+    <!-- BANNER FULLSCREEN - usando toda a área azul -->
+    <div class="fullscreen-banner">
+      <img src="images/PHOTO-2025-12-06-12-10-53.jpg" alt="Banner BELEZA MOARA" class="banner-img">
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/share/1DP36ayRtC/" class="social-icon facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/belezamoara?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/5562984352997" class="social-icon whatsapp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/cMxRo5uqC65xKVEJ7" class="social-icon location">
+        <i class="fas fa-map-marker-alt"></i>
+      </a>
+    </div>
+
+    <section class="description">
+      <h2>Sobre Nós</h2>
+      <p>Transformamos sua autoestima com serviços de tratamento capilar e alongamento de cílios. Com anos de experiência, oferecemos resultados de alta qualidade, atendimento personalizado e a garantia de que você sairá ainda mais confiante.</p>
+    </section>
+
+    <!--<section class="message-boxes">
+      <div class="message-box">
+        <h3>Missão</h3>
+        <p>Proporcionar soluções inovadoras e de alta qualidade que superem as expectativas dos nossos clientes,
+          contribuindo para o seu sucesso e desenvolvimento.</p>
+      </div>
+      <div class="message-box">
+        <h3>Visão</h3>
+        <p>Ser referência no mercado, reconhecida pela excelência dos serviços prestados e pelo compromisso com a
+          satisfação total dos nossos clientes.</p>
+      </div>
+    </section>-->
+
+    <section class="image-gallery">
+      <h2>Nossos Serviços</h2>
+      <div class="images-container">
+        <div class="image-item">
+          <img
+            src="images/mulher-cortando-o-cabelo-no-salao-de-beleza.jpg">
+          <div class="image-caption">Corte de Cabelo</div>
+        </div>
+        <div class="image-item">
+          <img
+            src="images/mulher-de-vista-lateral-no-salao-de-cabeleireiro.jpg"
+            alt="Suporte">
+          <div class="image-caption">Mechas e Tratamentos</div>
+        </div>
+        <div class="image-item">
+          <img
+            src="images/ChatGPT Image 10 de dez. de 2025, 21_25_12.png">
+          <div class="image-caption">Alinhamento Capilar</div>
+        </div>
+        <div class="image-item">
+          <img
+            src="images/01_Extensao-de-Cilios-fio-a-fio.png">
+          <div class="image-caption">Alongamento de Cílios</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <h2>Nossa Localização</h2>
+      <div class="map-container">
+        <div id="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.076644607811!2d-49.28875792536486!3d-16.723027146505594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef72b0d1f5545%3A0x333f2ef487b43950!2sR.%20C-174%2C%20176%20-%20qd%20420%20lt%2014%20-%20Jardim%20Am%C3%A9rica%2C%20Goi%C3%A2nia%20-%20GO%2C%2074250-280!5e0!3m2!1spt-BR!2sbr!4v1765412941677!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div id="map-placeholder" style="display: none; padding: 20px; text-align: center; color: #666;">
+          <p>Mapa carregando...</p>
+          <p>Se o mapa não aparecer, verifique sua conexão com a internet.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>BELEZA MOARA &copy; 2025 - Todos os direitos reservados</p>
+      <div class="contact-info">
+        <p>Instagram: @belezamoara | Telefone: (62)98435-2997</p>
+        <p>Endereço: Rua c 176 qd 420 lt 14 jardim america, Goiânia.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Inicialização do mapa do Google
+    function initMap() {
+      try {
+        // Coordenadas da localização (Av. Paulista, São Paulo)
+        const location = { lat: -23.563, lng: -46.654 };
+
+        // Criar mapa
+        const map = new google.maps.Map(document.getElementById("map"), {
+          zoom: 15,
+          center: location,
+          styles: [
+            {
+              featureType: "all",
+              elementType: "labels.text.fill",
+              stylers: [{ color: "#3bb2ac" }]
+            }
+          ],
+          gestureHandling: "greedy" // Permite rolagem mesmo no mapa
+        });
+
+        // Adicionar marcador
+        new google.maps.Marker({
+          position: location,
+          map: map,
+          title: "BELEZA MOARA"
+        });
+
+        console.log("Mapa carregado com sucesso!");
+      } catch (error) {
+        console.error("Erro ao carregar mapa:", error);
+        document.getElementById("map-placeholder").style.display = "block";
+        document.getElementById("map").style.display = "none";
+      }
+    }
+
+    // Carregar a API do Google Maps
+    function loadGoogleMapsAPI() {
+      // Usando uma chave pública de teste (limitada)
+      // Em produção, substitua por sua própria chave da API do Google Maps
+      const apiKey = 'AIzaSyC5uKx8UeHdpMUMW9N7k6K6s5X6W6Qa6bY'; // Esta é uma chave de exemplo
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap`;
+      script.async = true;
+      script.defer = true;
+      script.onerror = function () {
+        console.error("Falha ao carregar a API do Google Maps");
+        document.getElementById("map-placeholder").style.display = "block";
+        document.getElementById("map").style.display = "none";
+      };
+      document.head.appendChild(script);
+    }
+
+    // Adicionar funcionalidade aos ícones de redes sociais
+    function setupSocialIcons() {
+      const facebookBtn = document.querySelector('.facebook');
+      const instagramBtn = document.querySelector('.instagram');
+      const whatsappBtn = document.querySelector('.whatsapp');
+      const locationBtn = document.querySelector('.location');
+
+      facebookBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('Redirecionando para nossa página do Facebook');
+        // Em um site real, descomente a linha abaixo:
+        // window.open('https://facebook.com/BELEZA MOARA', '_blank');
+      });
+
+      instagramBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('Redirecionando para nosso perfil do Instagram');
+        // Em um site real, descomente a linha abaixo:
+        // window.open('https://instagram.com/BELEZA MOARA', '_blank');
+      });
+
+      whatsappBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('Abrindo conversa no WhatsApp');
+        // Em um site real, descomente a linha abaixo:
+        // window.open('https://wa.me/5511999999999', '_blank');
+      });
+
+      locationBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        // Scroll suave para a seção do mapa
+        document.querySelector('.map-section').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    }
+
+    // Inicializar tudo quando o DOM estiver carregado
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log("DOM carregado, inicializando...");
+
+      // Corrigir problemas de rolagem
+      fixScrolling();
+
+      // Carregar a API do Google Maps
+      loadGoogleMapsAPI();
+
+      // Configurar funcionalidade dos ícones sociais
+      setupSocialIcons();
+
+      // Configurar troca de imagem do banner (opcional)
+      setupBannerImageChanger();
+
+      // Adicionar efeito de carregamento suave
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.5s ease';
+
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 100);
+
+      // Forçar redimensionamento para garantir que a rolagem funcione
+      window.addEventListener('resize', function () {
+        document.body.style.height = 'auto';
+      });
+
+      console.log("Site inicializado com sucesso!");
+    });
+
+    // Garantir que a rolagem funcione mesmo após o carregamento completo
+    window.addEventListener('load', function () {
+      fixScrolling();
+
+      // Garantir que o corpo tenha altura suficiente para rolagem
+      if (document.body.scrollHeight <= window.innerHeight) {
+        document.body.style.minHeight = (window.innerHeight + 100) + 'px';
+      }
+    });
+  </script>
+</body>
+
+</html>
